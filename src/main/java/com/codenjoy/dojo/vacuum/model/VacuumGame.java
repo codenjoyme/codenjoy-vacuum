@@ -29,9 +29,11 @@ import com.codenjoy.dojo.vacuum.model.items.*;
 import com.codenjoy.dojo.vacuum.model.level.Level;
 import com.codenjoy.dojo.vacuum.services.GameSettings;
 
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 import static java.util.stream.Collectors.toList;
 
@@ -177,16 +179,14 @@ public class VacuumGame implements Field {
             }
 
             @Override
-            public Iterable<? extends Point> elements(Player player) {
-                return new LinkedList<>() {{
-                    addAll(getHeroes());
-                    addAll(VacuumGame.this.barriers);
-                    addAll(VacuumGame.this.dust);
-                    addAll(VacuumGame.this.switchers);
-                    addAll(VacuumGame.this.limiters);
-                    addAll(VacuumGame.this.roundabouts);
-                    add(VacuumGame.this.start);
-                }};
+            public void addAll(Player player, Consumer<Iterable<? extends Point>> processor) {
+                processor.accept(getHeroes());
+                processor.accept(barriers);
+                processor.accept(dust);
+                processor.accept(switchers);
+                processor.accept(limiters);
+                processor.accept(roundabouts);
+                processor.accept(Arrays.asList(start));
             }
         };
     }
