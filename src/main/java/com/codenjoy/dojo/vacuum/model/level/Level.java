@@ -22,32 +22,21 @@ package com.codenjoy.dojo.vacuum.model.level;
  * #L%
  */
 
-import com.codenjoy.dojo.services.LengthToXY;
-import com.codenjoy.dojo.utils.LevelUtils;
+import com.codenjoy.dojo.services.field.AbstractLevel;
 import com.codenjoy.dojo.vacuum.model.items.*;
 
 import java.util.List;
 
-import static com.codenjoy.dojo.utils.LevelUtils.getObjects;
 import static com.codenjoy.dojo.games.vacuum.Element.*;
 
-public class Level {
-
-    private String map;
-    private LengthToXY xy;
+public class Level extends AbstractLevel {
 
     public Level(String map) {
-        this.map = LevelUtils.clear(map);
-        xy = new LengthToXY(size());
-    }
-
-    public int size() {
-        return (int) Math.sqrt(map.length());
+        super(map);
     }
 
     public List<Roundabout> roundabouts() {
-        return getObjects(xy, map,
-                Roundabout::new,
+        return find(Roundabout::new,
                 ROUNDABOUT_LEFT_UP,
                 ROUNDABOUT_UP_RIGHT,
                 ROUNDABOUT_RIGHT_DOWN,
@@ -55,8 +44,7 @@ public class Level {
     }
 
     public List<EntryLimiter> limiters() {
-        return getObjects(xy, map,
-                EntryLimiter::new,
+        return find(EntryLimiter::new,
                 LIMITER_LEFT,
                 LIMITER_UP,
                 LIMITER_RIGHT,
@@ -66,8 +54,7 @@ public class Level {
     }
 
     public List<DirectionSwitcher> switchers() {
-        return getObjects(xy, map,
-                DirectionSwitcher::new,
+        return find(DirectionSwitcher::new,
                 SWITCH_LEFT,
                 SWITCH_UP,
                 SWITCH_RIGHT,
@@ -75,20 +62,17 @@ public class Level {
     }
 
     public List<Dust> dust() {
-        return getObjects(xy, map,
-                Dust::new,
+        return find(Dust::new,
                 DUST);
     }
 
     public List<Barrier> barriers() {
-        return getObjects(xy, map,
-                Barrier::new,
+        return find(Barrier::new,
                 BARRIER);
     }
 
     public Start start() {
-        return getObjects(xy, map,
-                Start::new,
+        return find(Start::new,
                 START).get(0);
     }
 }
