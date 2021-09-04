@@ -62,17 +62,14 @@ public class Level extends AbstractLevel {
     }
 
     public List<Dust> dust() {
-        return find(Dust::new,
-                DUST);
+        return find(Dust::new, DUST);
     }
 
     public List<Barrier> barriers() {
-        return find(Barrier::new,
-                BARRIER);
+        return find(Barrier::new, BARRIER);
     }
 
     public Start start() {
-        return find(Start::new,
-                START).get(0);
+        return find(Start::new, START).get(0);
     }
 }
