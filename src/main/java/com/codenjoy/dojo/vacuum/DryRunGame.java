@@ -24,15 +24,17 @@ package com.codenjoy.dojo.vacuum;
 
 import com.codenjoy.dojo.client.KeyboardSolver;
 import com.codenjoy.dojo.client.local.LocalGameRunner;
-import com.codenjoy.dojo.games.vacuum.Board;
+import com.codenjoy.dojo.games.sample.Board;
 import com.codenjoy.dojo.vacuum.services.GameRunner;
 
-public class Main {
+public class DryRunGame {
 
     public static void main(String[] args) {
-        LocalGameRunner.run(new GameRunner(),
-                new KeyboardSolver(),
-                // new AISolver(new RandomDice()),
-                new Board());
+        new LocalGameRunner()
+                .with(new GameRunner())
+                .add(new KeyboardSolver(),
+                        // new AISolver(new RandomDice()),
+                        new Board())
+                .run();
     }
 }
