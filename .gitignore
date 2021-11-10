@@ -1,4 +1,5 @@
+/.idea/
+*.iml
 /target/
-/*.iml
-/**/*-servers.zip
+/src/main/webapp/resources/**/user/
 /**/pitest/**
