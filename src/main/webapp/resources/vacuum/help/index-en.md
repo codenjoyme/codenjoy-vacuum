@@ -142,11 +142,13 @@ If you do not have time-the robot is standing still.
 
 ## Commands
 
-There are several commands: UP, DOWN, LEFT, RIGHT-lead to
-the movement of the robot in the specified direction until
-it stops (remember that the direction during the movement
-can only be changed by signs or a " carousel"),
-ACT-asks the server to restart the level.
+There are several commands: 
+
+* `UP`, `DOWN`, `LEFT`, `RIGHT` - lead to
+  the movement of the robot in the specified direction until
+  it stops (remember that the direction during the movement
+  can only be changed by signs or a "carousel").
+* `ACT` - asks the server to restart the level.
 
 ## Points
 
