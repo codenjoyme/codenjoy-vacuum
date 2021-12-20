@@ -1,4 +1,4 @@
-package com.codenjoy.dojo.vacuum;
+package com.codenjoy.dojo.vacuum.runner;
 
 /*-
  * #%L
@@ -27,7 +27,7 @@ import com.codenjoy.dojo.client.local.LocalGameRunner;
 import com.codenjoy.dojo.games.sample.Board;
 import com.codenjoy.dojo.vacuum.services.GameRunner;
 
-public class DryRunGame {
+public class Dry {
 
     public static void main(String[] args) {
         new LocalGameRunner()
