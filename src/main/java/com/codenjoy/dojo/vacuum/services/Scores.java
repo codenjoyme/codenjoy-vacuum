@@ -23,57 +23,21 @@ package com.codenjoy.dojo.vacuum.services;
  */
 
 
-import com.codenjoy.dojo.services.PlayerScores;
+import com.codenjoy.dojo.services.event.ScoresMap;
+import com.codenjoy.dojo.services.settings.SettingsReader;
 
-import java.util.concurrent.atomic.AtomicInteger;
-
-import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.CLEANING_ONE_CELL_REWARD;
+import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.CLEANING_ONE_CELL_SCORE;
 import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.WASTE_OF_TIME_PENALTY;
 
-public class Scores implements PlayerScores {
+public class Scores extends ScoresMap<Void> {
 
-    // TODO выделить так же во всех играх
-    public static final int MIN_SCORE = 0;
+    public Scores(SettingsReader settings) {
+        super(settings);
 
-    private final AtomicInteger score;
-    private final GameSettings settings;
+        put(Event.TIME_WASTED,
+                value -> settings.integer(WASTE_OF_TIME_PENALTY));
 
-    public Scores(int startScore, GameSettings settings) {
-        this.score = new AtomicInteger(startScore);
-        this.settings = settings;
-    }
-
-    @Override
-    public int clear() {
-        score.set(0);
-        return score.get();
-    }
-
-    @Override
-    public Integer getScore() {
-        return score.get();
-    }
-
-    @Override
-    public void event(Object event) {
-        if (!(event instanceof Event)) {
-            throw new IllegalArgumentException("Given object should be an instance of Event class");
-        }
-        switch ((Event) event) {
-            case ALL_CLEAR:
-                break;
-            case TIME_WASTED:
-                score.addAndGet(settings.integer(WASTE_OF_TIME_PENALTY) * -1);
-                break;
-            case DUST_CLEANED:
-                score.addAndGet(settings.integer(CLEANING_ONE_CELL_REWARD));
-                break;
-        }
-        score.accumulateAndGet(MIN_SCORE, Math::max);
-    }
-
-    @Override
-    public void update(Object score) {
-        this.score.set(Integer.parseInt(score.toString()));
+        put(Event.DUST_CLEANED,
+                value -> settings.integer(CLEANING_ONE_CELL_SCORE));
     }
 }

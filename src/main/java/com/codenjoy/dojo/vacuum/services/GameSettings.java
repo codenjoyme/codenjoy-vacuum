@@ -22,20 +22,22 @@ package com.codenjoy.dojo.vacuum.services;
  * #L%
  */
 
+import com.codenjoy.dojo.services.event.Calculator;
 import com.codenjoy.dojo.services.settings.SettingsImpl;
 import com.codenjoy.dojo.services.settings.SettingsReader;
 
 import java.util.Arrays;
 import java.util.List;
 
-import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.*;
+import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.CLEANING_ONE_CELL_SCORE;
+import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.WASTE_OF_TIME_PENALTY;
 
 public class GameSettings extends SettingsImpl implements SettingsReader<GameSettings> {
 
     public enum Keys implements Key {
 
-        CLEANING_ONE_CELL_REWARD("Cleaning one cell reward"),
-        WASTE_OF_TIME_PENALTY("Waste of time penalty");
+        CLEANING_ONE_CELL_SCORE("[Score] Cleaning one cell reward"),
+        WASTE_OF_TIME_PENALTY("[Score] Waste of time penalty");
 
         private String key;
 
@@ -55,7 +57,11 @@ public class GameSettings extends SettingsImpl implements SettingsReader<GameSet
     }
 
     public GameSettings() {
-        integer(CLEANING_ONE_CELL_REWARD, 1);
-        integer(WASTE_OF_TIME_PENALTY, 1);
+        integer(CLEANING_ONE_CELL_SCORE, 1);
+        integer(WASTE_OF_TIME_PENALTY, -1);
+    }
+
+    public Calculator<Void> calculator() {
+        return new Calculator<>(new Scores(this));
     }
 }

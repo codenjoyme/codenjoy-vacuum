@@ -27,6 +27,7 @@ import com.codenjoy.dojo.services.EventListener;
 import com.codenjoy.dojo.services.printer.PrinterFactory;
 import com.codenjoy.dojo.services.printer.PrinterFactoryImpl;
 import com.codenjoy.dojo.utils.TestUtils;
+import com.codenjoy.dojo.vacuum.TestGameSettings;
 import com.codenjoy.dojo.vacuum.model.level.Level;
 import com.codenjoy.dojo.vacuum.model.level.Levels;
 import com.codenjoy.dojo.vacuum.services.Event;
@@ -48,7 +49,7 @@ public abstract class AbstractGameTest {
 
     @Before
     public void setup() {
-        settings = new GameSettings();
+        settings = new TestGameSettings();
         printer = new PrinterFactoryImpl();
     }
 
