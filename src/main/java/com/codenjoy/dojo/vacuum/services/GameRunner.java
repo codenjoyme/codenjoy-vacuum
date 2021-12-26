@@ -86,7 +86,7 @@ public class GameRunner extends AbstractGameType<GameSettings> {
 
     @Override
     public MultiplayerType getMultiplayerType(GameSettings settings) {
-        return MultiplayerType.SINGLE_LEVELS.apply(Levels.count());
+        return MultiplayerType.ALL_SINGLE.apply(Levels.count());
     }
 
     @Override
