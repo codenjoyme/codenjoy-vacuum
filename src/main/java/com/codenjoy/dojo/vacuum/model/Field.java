@@ -31,7 +31,7 @@ import com.codenjoy.dojo.vacuum.model.items.Roundabout;
 
 import java.util.Optional;
 
-public interface Field extends GameField<Player> {
+public interface Field extends GameField<Player, Hero> {
 
     Point getStart();
 
