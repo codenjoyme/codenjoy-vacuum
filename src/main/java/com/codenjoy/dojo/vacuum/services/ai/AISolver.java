@@ -24,11 +24,11 @@ package com.codenjoy.dojo.vacuum.services.ai;
 
 
 import com.codenjoy.dojo.client.Solver;
+import com.codenjoy.dojo.games.vacuum.Board;
 import com.codenjoy.dojo.services.Dice;
 import com.codenjoy.dojo.services.Direction;
 import com.codenjoy.dojo.services.Point;
 import com.codenjoy.dojo.services.algs.DeikstraFindWay;
-import com.codenjoy.dojo.games.vacuum.Board;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -62,7 +62,7 @@ public class AISolver implements Solver<Board> {
     }
 
     private String getBombIfNeeded(Board board) {
-        Point me = board.getMe();
+        Point me = board.getHero();
         if (me.getX() % 2 == 0 && me.getY() % 2 == 0) {
             return ", ACT";
         } else {
@@ -76,14 +76,14 @@ public class AISolver implements Solver<Board> {
             return Arrays.asList(Direction.random(dice));
         }
 
-        Point from = board.getMe();
+        Point from = board.getHero();
         DeikstraFindWay.Possible map = possible(board);
         return way.getShortestWay(size, from, Collections.singletonList(from), map);
     }
 
     // TODO fix Deikstra find way
     private boolean bombsNear(Board board) {
-//        Point me = board.getMe();
+//        Point me = board.getHero();
 //        Point atLeft = Direction.LEFT.change(me);
 //        Point atRight = Direction.RIGHT.change(me);
 //        Point atUp = Direction.UP.change(me);
