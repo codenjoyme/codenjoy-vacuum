@@ -40,7 +40,7 @@ import static org.mockito.Mockito.*;
 
 public abstract class AbstractGameTest {
 
-    protected VacuumGame game;
+    protected Vacuum game;
     protected Hero hero;
     protected EventListener listener;
     protected Player player;
@@ -55,7 +55,7 @@ public abstract class AbstractGameTest {
 
     protected void givenFl(String board) {
         Level level = Levels.generate(board);
-        game = new VacuumGame(level, settings);
+        game = new Vacuum(level, settings);
 
         listener = mock(EventListener.class);
         player = new Player(listener, settings);

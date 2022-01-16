@@ -37,7 +37,7 @@ import java.util.function.Consumer;
 
 import static java.util.stream.Collectors.toList;
 
-public class VacuumGame implements Field {
+public class Vacuum implements Field {
 
     private final List<Player> players = new LinkedList<>();
     private final Level level;
@@ -51,7 +51,7 @@ public class VacuumGame implements Field {
 
     private GameSettings settings;
 
-    public VacuumGame(Level level, GameSettings settings) {
+    public Vacuum(Level level, GameSettings settings) {
         this.settings = settings;
         this.level = level;
         reset();
@@ -131,7 +131,8 @@ public class VacuumGame implements Field {
         return start;
     }
 
-    public int getSize() {
+    @Override
+    public int size() {
         return size;
     }
 
@@ -175,7 +176,7 @@ public class VacuumGame implements Field {
 
             @Override
             public int size() {
-                return VacuumGame.this.getSize();
+                return Vacuum.this.size();
             }
 
             @Override

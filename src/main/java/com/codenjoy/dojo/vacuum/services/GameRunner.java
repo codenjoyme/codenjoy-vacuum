@@ -38,7 +38,7 @@ import com.codenjoy.dojo.services.printer.CharElement;
 import com.codenjoy.dojo.services.settings.Parameter;
 import com.codenjoy.dojo.services.settings.SimpleParameter;
 import com.codenjoy.dojo.vacuum.model.Player;
-import com.codenjoy.dojo.vacuum.model.VacuumGame;
+import com.codenjoy.dojo.vacuum.model.Vacuum;
 import com.codenjoy.dojo.vacuum.model.level.Levels;
 import com.codenjoy.dojo.vacuum.services.ai.AISolver;
 
@@ -56,7 +56,7 @@ public class GameRunner extends AbstractGameType<GameSettings> {
 
     @Override
     public GameField createGame(int levelNumber, GameSettings settings) {
-        return new VacuumGame(Levels.get(levelNumber), settings);
+        return new Vacuum(Levels.get(levelNumber), settings);
     }
 
     @Override
