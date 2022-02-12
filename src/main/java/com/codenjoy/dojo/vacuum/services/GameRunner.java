@@ -44,6 +44,8 @@ import com.codenjoy.dojo.vacuum.services.ai.AISolver;
 
 public class GameRunner extends AbstractGameType<GameSettings> {
 
+    public static final String GAME_NAME = "vacuum";
+
     @Override
     public GameSettings getSettings() {
         return new GameSettings();
@@ -66,7 +68,7 @@ public class GameRunner extends AbstractGameType<GameSettings> {
 
     @Override
     public String name() {
-        return "vacuum";
+        return GAME_NAME;
     }
 
     @Override
