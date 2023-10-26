@@ -31,15 +31,15 @@ import java.util.Arrays;
 import java.util.List;
 
 import static com.codenjoy.dojo.vacuum.services.GameRunner.GAME_NAME;
-import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.CLEANING_ONE_CELL_SCORE;
-import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.WASTE_OF_TIME_PENALTY;
+import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.*;
 
 public class GameSettings extends SettingsImpl implements SettingsReader<GameSettings> {
 
     public enum Keys implements PropertiesKey {
 
         CLEANING_ONE_CELL_SCORE,
-        WASTE_OF_TIME_PENALTY;
+        WASTE_OF_TIME_PENALTY,
+        ALL_CLEAR_SCORE;
 
         private String key;
 
@@ -61,6 +61,7 @@ public class GameSettings extends SettingsImpl implements SettingsReader<GameSet
     public GameSettings() {
         integer(CLEANING_ONE_CELL_SCORE, 1);
         integer(WASTE_OF_TIME_PENALTY, -1);
+        integer(ALL_CLEAR_SCORE, 10);
     }
 
     public Calculator<Void> calculator() {

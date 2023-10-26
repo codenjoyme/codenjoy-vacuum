@@ -26,18 +26,20 @@ package com.codenjoy.dojo.vacuum.services;
 import com.codenjoy.dojo.services.event.ScoresMap;
 import com.codenjoy.dojo.services.settings.SettingsReader;
 
-import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.CLEANING_ONE_CELL_SCORE;
-import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.WASTE_OF_TIME_PENALTY;
+import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.*;
 
 public class Scores extends ScoresMap<Void> {
 
     public Scores(SettingsReader settings) {
         super(settings);
 
+        put(Event.ALL_CLEAR,
+                value -> settings.integer(WASTE_OF_TIME_PENALTY));
+
         put(Event.TIME_WASTED,
                 value -> settings.integer(WASTE_OF_TIME_PENALTY));
 
         put(Event.DUST_CLEANED,
-                value -> settings.integer(CLEANING_ONE_CELL_SCORE));
+                value -> settings.integer(ALL_CLEAR_SCORE));
     }
 }

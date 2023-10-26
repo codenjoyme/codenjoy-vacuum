@@ -32,7 +32,8 @@ public class GameSettingsTest {
     @Test
     public void shouldGetAllKeys() {
         assertEquals("CLEANING_ONE_CELL_SCORE =[Score] Cleaning one cell reward\n" +
-                    "WASTE_OF_TIME_PENALTY   =[Score] Waste of time penalty",
+                    "WASTE_OF_TIME_PENALTY   =[Score] Waste of time penalty\n" +
+                    "ALL_CLEAR_SCORE         =[Score] All cells clean score",
                 TestUtils.toString(new GameSettings().allKeys()));
     }
 }

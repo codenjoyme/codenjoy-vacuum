@@ -23,134 +23,94 @@ package com.codenjoy.dojo.vacuum.services;
  */
 
 
-import com.codenjoy.dojo.services.PlayerScores;
-import com.codenjoy.dojo.services.event.Calculator;
-import com.codenjoy.dojo.services.event.ScoresImpl;
+import com.codenjoy.dojo.services.event.ScoresMap;
+import com.codenjoy.dojo.utils.scorestest.AbstractScoresTest;
 import com.codenjoy.dojo.vacuum.TestGameSettings;
-import org.junit.Before;
 import org.junit.Test;
 
-import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.CLEANING_ONE_CELL_SCORE;
-import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.WASTE_OF_TIME_PENALTY;
-import static org.junit.Assert.assertEquals;
+import static com.codenjoy.dojo.vacuum.services.GameSettings.Keys.*;
 
-public class ScoresTest {
+public class ScoresTest extends AbstractScoresTest {
 
-    private PlayerScores scores;
-    private GameSettings settings;
-
-    public void allClear() {
-        scores.event(Event.ALL_CLEAR);
+    @Override
+    public GameSettings settings() {
+        return new TestGameSettings()
+                .integer(CLEANING_ONE_CELL_SCORE, 1)
+                .integer(WASTE_OF_TIME_PENALTY, -1)
+                .integer(ALL_CLEAR_SCORE, 10);
     }
 
-    public void dustCleaned() {
-        scores.event(Event.DUST_CLEANED);
+    @Override
+    protected Class<? extends ScoresMap> scores() {
+        return Scores.class;
     }
 
-    public void timeWasted() {
-        scores.event(Event.TIME_WASTED);
-    }
-
-    @Before
-    public void setup() {
-        settings = new TestGameSettings();
+    @Override
+    protected Class<? extends Enum> eventTypes() {
+        return Event.class;
     }
 
     @Test
     public void shouldCollectScores() {
-        // given
-        givenScores(140);
-
-        // when
-        dustCleaned();
-        dustCleaned();
-        dustCleaned();
-        dustCleaned();
-
-        timeWasted();
-        timeWasted();
-        timeWasted();
-
-        allClear();
-        allClear();
-
-        // then
-        assertEquals(140
-                    + 4 * settings.integer(CLEANING_ONE_CELL_SCORE)
-                    + 3 * settings.integer(WASTE_OF_TIME_PENALTY),
-                scores.getScore());
-    }
-
-    private void givenScores(int score) {
-        scores = new ScoresImpl<>(score, new Calculator<>(new Scores(settings)));
+        assertEvents("100:\n" +
+                "DUST_CLEANED > +1 = 101\n" +
+                "DUST_CLEANED > +1 = 102\n" +
+                "DUST_CLEANED > +1 = 103\n" +
+                "DUST_CLEANED > +1 = 104\n" +
+                "TIME_WASTED > -1 = 103\n" +
+                "TIME_WASTED > -1 = 102\n" +
+                "TIME_WASTED > -1 = 101\n" +
+                "ALL_CLEAR > +0 = 101\n" +
+                "ALL_CLEAR > +0 = 101");
     }
 
     @Test
     public void shouldNotLessThanZero() {
-        // given
-        givenScores(0);
-
-        // when
-        timeWasted();
-
-        // then
-        assertEquals(0, scores.getScore());
+        assertEvents("2:\n" +
+                "TIME_WASTED > -1 = 1\n" +
+                "TIME_WASTED > -1 = 0\n" +
+                "TIME_WASTED > +0 = 0");
     }
 
     @Test
     public void shouldCleanScore() {
-        // given
-        givenScores(0);
-        dustCleaned();
-
-        // when
-        scores.clear();
-
-        // then
-        assertEquals(0, scores.getScore());
+        assertEvents("100:\n" +
+                "DUST_CLEANED > +1 = 101\n" +
+                "(CLEAN) > -101 = 0\n" +
+                "DUST_CLEANED > +1 = 1");
     }
 
     @Test
     public void shouldCollectScores_whenDustCleaned() {
         // given
-        givenScores(140);
+        settings.integer(CLEANING_ONE_CELL_SCORE, 1);
 
-        // when
-        dustCleaned();
-        dustCleaned();
-
-        // then
-        assertEquals(140
-                    + 2 * settings.integer(CLEANING_ONE_CELL_SCORE),
-                scores.getScore());
+        // when then
+        assertEvents("100:\n" +
+                "DUST_CLEANED > +1 = 101\n" +
+                "DUST_CLEANED > +1 = 102");
     }
 
     @Test
-    public void shouldCollectScores_whenTimeWated() {
+    public void shouldCollectScores_whenTimeWasted() {
         // given
-        givenScores(140);
+        settings.integer(WASTE_OF_TIME_PENALTY, -1);
 
-        // when
-        timeWasted();
-        timeWasted();
-
-        // then
-        assertEquals(140
-                    + 2 * settings.integer(WASTE_OF_TIME_PENALTY),
-                scores.getScore());
+        // when then
+        assertEvents("100:\n" +
+                "TIME_WASTED > -1 = 99\n" +
+                "TIME_WASTED > -1 = 98");
     }
 
     @Test
     public void shouldCollectScores_whenAllClear() {
         // given
-        givenScores(140);
+        settings.integer(ALL_CLEAR_SCORE, 10);
 
-        // when
-        allClear();
-        allClear();
-
-        // then
-        assertEquals(140,
-                scores.getScore());
+        // when then
+        assertEvents("100:\n" +
+                "ALL_CLEAR > +0 = 100\n" +
+                "ALL_CLEAR > +0 = 100");
     }
+
 }
