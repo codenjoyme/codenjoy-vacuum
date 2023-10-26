@@ -34,12 +34,12 @@ public class Scores extends ScoresMap<Void> {
         super(settings);
 
         put(Event.ALL_CLEAR,
-                value -> settings.integer(WASTE_OF_TIME_PENALTY));
+                value -> settings.integer(ALL_CLEAR_SCORE));
 
         put(Event.TIME_WASTED,
                 value -> settings.integer(WASTE_OF_TIME_PENALTY));
 
         put(Event.DUST_CLEANED,
-                value -> settings.integer(ALL_CLEAR_SCORE));
+                value -> settings.integer(CLEANING_ONE_CELL_SCORE));
     }
 }

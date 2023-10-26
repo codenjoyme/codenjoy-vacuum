@@ -60,8 +60,8 @@ public class ScoresTest extends AbstractScoresTest {
                 "TIME_WASTED > -1 = 103\n" +
                 "TIME_WASTED > -1 = 102\n" +
                 "TIME_WASTED > -1 = 101\n" +
-                "ALL_CLEAR > +0 = 101\n" +
-                "ALL_CLEAR > +0 = 101");
+                "ALL_CLEAR > +10 = 111\n" +
+                "ALL_CLEAR > +10 = 121");
     }
 
     @Test
@@ -109,8 +109,8 @@ public class ScoresTest extends AbstractScoresTest {
 
         // when then
         assertEvents("100:\n" +
-                "ALL_CLEAR > +0 = 100\n" +
-                "ALL_CLEAR > +0 = 100");
+                "ALL_CLEAR > +10 = 110\n" +
+                "ALL_CLEAR > +10 = 120");
     }
 
 }
